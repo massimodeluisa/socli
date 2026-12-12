@@ -9,7 +9,7 @@ use std::process::Command;
 
 use aes::Aes128;
 use cbc::Decryptor;
-use cipher::{block_padding::Pkcs7, BlockDecryptMut, KeyIvInit};
+use cipher::{block_padding::Pkcs7, BlockModeDecrypt, KeyIvInit};
 use pbkdf2::pbkdf2_hmac;
 use sha1::Sha1;
 
@@ -441,7 +441,7 @@ fn safe_storage_password(browser: &KnownBrowser) -> Result<String, String> {
 pub fn decrypt_v10(blob: &[u8], key: &[u8; 16]) -> Result<String, ()> {
     let payload = blob.strip_prefix(b"v10").ok_or(())?;
     let plain = Aes128CbcDec::new(&(*key).into(), &IV.into())
-        .decrypt_padded_vec_mut::<Pkcs7>(payload)
+        .decrypt_padded_vec::<Pkcs7>(payload)
         .map_err(|_| ())?;
     let text = if plain.first().is_some_and(|byte| !(32..=126).contains(byte)) {
         plain.get(PREFIX_LEN..).unwrap_or_default()
@@ -502,14 +502,14 @@ fn hex_nibble(byte: u8) -> Option<u8> {
 mod tests {
     use super::*;
     use cbc::Encryptor;
-    use cipher::BlockEncryptMut;
+    use cipher::BlockModeEncrypt;
 
     type Aes128CbcEnc = Encryptor<Aes128>;
 
     fn seal(key: &[u8; 16], plain: &[u8]) -> Vec<u8> {
         let mut blob = b"v10".to_vec();
         blob.extend(
-            Aes128CbcEnc::new(&(*key).into(), &IV.into()).encrypt_padded_vec_mut::<Pkcs7>(plain),
+            Aes128CbcEnc::new(&(*key).into(), &IV.into()).encrypt_padded_vec::<Pkcs7>(plain),
         );
         blob
     }
