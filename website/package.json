@@ -9,6 +9,9 @@
     "docs:preview": "vitepress preview . --host 127.0.0.1 --port 5174",
     "policy": "bun scripts/compile-policy.ts"
   },
+  "overrides": {
+    "vite": "6.4.6"
+  },
   "devDependencies": {
     "@policystack/renderers": "1.5.0",
     "@policystack/sdk": "1.5.0",
