@@ -341,8 +341,8 @@ mod tests {
             sign::nonce()
         ));
         fs::create_dir_all(&dir).unwrap();
-        let key = ssh_key::PrivateKey::random(&mut rand::rngs::OsRng, ssh_key::Algorithm::Ed25519)
-            .unwrap();
+        let key =
+            ssh_key::PrivateKey::random(&mut rand::rng(), ssh_key::Algorithm::Ed25519).unwrap();
         let path = dir.join("id_ed25519");
         let pem = key.to_openssh(ssh_key::LineEnding::LF).unwrap();
         let mut options = fs::OpenOptions::new();

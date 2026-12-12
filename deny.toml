@@ -4,7 +4,9 @@
 yanked = "warn"
 # paste is unmaintained only through ratatui. A direct dependency still fails.
 unmaintained = "workspace"
-ignore = []
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, and migrating to jiff/time is separate later work" },
+]
 
 [licenses]
 confidence-threshold = 0.8

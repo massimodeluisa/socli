@@ -1,7 +1,5 @@
 //! Signed-out home with selection-driven water ripples and character-raster network marks.
 
-#[cfg(feature = "native")]
-use rand::Rng;
 use unicode_width::UnicodeWidthStr;
 
 use crate::net::Network;
@@ -42,7 +40,7 @@ pub struct Scene {
 fn glitch_gap() -> u32 {
     #[cfg(feature = "native")]
     {
-        rand::thread_rng().gen_range(60..=240)
+        rand::random_range(60..=240)
     }
     #[cfg(not(feature = "native"))]
     120
@@ -52,7 +50,7 @@ fn glitch_seed(frame: u32) -> u32 {
     #[cfg(feature = "native")]
     {
         let _ = frame;
-        rand::thread_rng().gen()
+        rand::random()
     }
     #[cfg(not(feature = "native"))]
     frame.wrapping_mul(17).wrapping_add(1)
