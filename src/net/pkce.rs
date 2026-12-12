@@ -22,8 +22,7 @@ pub fn code_challenge(verifier: &str) -> String {
 pub(crate) fn fill_random(bytes: &mut [u8]) {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        use rand::RngCore;
-        rand::thread_rng().fill_bytes(bytes);
+        rand::fill(bytes);
     }
     #[cfg(target_arch = "wasm32")]
     {

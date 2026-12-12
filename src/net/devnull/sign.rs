@@ -57,7 +57,7 @@ pub fn generate() -> Result<PrivateKey, String> {
     #[cfg(target_arch = "wasm32")]
     let mut rng = PageRng;
     #[cfg(not(target_arch = "wasm32"))]
-    let mut rng = rand::rngs::OsRng;
+    let mut rng = rand::rng();
     PrivateKey::random(&mut rng, Algorithm::Ed25519)
         .map_err(|e| format!("could not make a device key: {e}"))
 }
@@ -79,31 +79,29 @@ pub fn to_openssh(key: &PrivateKey) -> Result<String, String> {
 struct PageRng;
 
 #[cfg(target_arch = "wasm32")]
-impl ssh_key::rand_core::RngCore for PageRng {
-    fn next_u32(&mut self) -> u32 {
+impl ssh_key::rand_core::TryRng for PageRng {
+    type Error = std::convert::Infallible;
+
+    fn try_next_u32(&mut self) -> Result<u32, Self::Error> {
         let mut buf = [0u8; 4];
-        self.fill_bytes(&mut buf);
-        u32::from_le_bytes(buf)
+        self.try_fill_bytes(&mut buf)?;
+        Ok(u32::from_le_bytes(buf))
     }
 
-    fn next_u64(&mut self) -> u64 {
+    fn try_next_u64(&mut self) -> Result<u64, Self::Error> {
         let mut buf = [0u8; 8];
-        self.fill_bytes(&mut buf);
-        u64::from_le_bytes(buf)
+        self.try_fill_bytes(&mut buf)?;
+        Ok(u64::from_le_bytes(buf))
     }
 
-    fn fill_bytes(&mut self, dest: &mut [u8]) {
+    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), Self::Error> {
         crate::net::pkce::fill_random(dest);
-    }
-
-    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), ssh_key::rand_core::Error> {
-        self.fill_bytes(dest);
         Ok(())
     }
 }
 
 #[cfg(target_arch = "wasm32")]
-impl ssh_key::rand_core::CryptoRng for PageRng {}
+impl ssh_key::rand_core::TryCryptoRng for PageRng {}
 
 #[cfg(not(target_arch = "wasm32"))]
 pub fn read_key(path: &Path) -> Result<PrivateKey, String> {
@@ -121,7 +119,7 @@ pub fn load_or_create(path: &Path) -> Result<(PrivateKey, bool), String> {
     if path.exists() {
         return read_key(path).map(|key| (key, false));
     }
-    let key = PrivateKey::random(&mut rand::rngs::OsRng, Algorithm::Ed25519)
+    let key = PrivateKey::random(&mut rand::rng(), Algorithm::Ed25519)
         .map_err(|e| format!("could not make a device key: {e}"))?;
     let pem = key
         .to_openssh(LineEnding::LF)
@@ -227,7 +225,7 @@ mod tests {
 
     #[test]
     fn signatures_are_one_line_of_base64_that_parses_back() {
-        let key = PrivateKey::random(&mut rand::rngs::OsRng, Algorithm::Ed25519).unwrap();
+        let key = PrivateKey::random(&mut rand::rng(), Algorithm::Ed25519).unwrap();
         let sig = signature(&key, API_NAMESPACE, b"hello").unwrap();
         assert!(!sig.contains('\n') && !sig.contains('-'));
         let parsed = SshSig::from_pem(armor(&sig)).unwrap();
@@ -245,7 +243,7 @@ mod tests {
             return;
         }
         let dir = temp_dir("verify");
-        let key = PrivateKey::random(&mut rand::rngs::OsRng, Algorithm::Ed25519).unwrap();
+        let key = PrivateKey::random(&mut rand::rng(), Algorithm::Ed25519).unwrap();
         let message = canonical(
             1760534400,
             &nonce(),

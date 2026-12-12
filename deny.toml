@@ -5,7 +5,6 @@ yanked = "warn"
 # paste is unmaintained only through ratatui. A direct dependency still fails.
 unmaintained = "workspace"
 ignore = [
-    { id = "RUSTSEC-2026-0620", reason = "stable builds are not affected, revisit when ssh-key 0.7 lands" },
     { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, and migrating to jiff/time is separate later work" },
 ]
 
