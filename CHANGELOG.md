@@ -4,6 +4,7 @@ Release notes are kept here. Move entries from `[Unreleased]` into a dated versi
 
 ## [Unreleased]
 
+- Updated `actions/setup-node` to 7.2.0 for CI, site builds and releases.
 - Updated `sha1` to 0.11 and `pbkdf2` to 0.13 so X browser-cookie key derivation uses one digest version.
 - Updated AES, CBC and cipher together so X session import uses compatible decryption APIs.
 - Updated ratatui to 0.30 and ratatui-image to 10.0.1, and adapted the browser backend and hyperlink diff width to those APIs.
