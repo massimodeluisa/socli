@@ -17,6 +17,6 @@
     "@policystack/sdk": "1.5.0",
     "vitepress": "1.6.4",
     "vitepress-plugin-llms": "1.15.0",
-    "vue": "3.5.47"
+    "vue": "3.5.48"
   }
 }
