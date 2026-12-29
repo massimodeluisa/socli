@@ -4,6 +4,7 @@ Release notes are kept here. Move entries from `[Unreleased]` into a dated versi
 
 ## [Unreleased]
 
+- Fixed macOS browser-auth digest formatting for sha2 0.11.
 - Updated base64 to 0.23.1, sha2 to 0.11.3, reqwest to 0.13.5, and viuer to 0.15.0 without the sixel feature.
 - Updated the Rust lockfile, Vue to 3.5.48, vitepress-plugin-llms to 1.16.0, and the rust-toolchain, install-action and upload-pages-artifact pins.
 - Updated `actions/setup-node` to 7.2.0 for CI, site builds and releases.
