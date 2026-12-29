@@ -11,7 +11,13 @@ pub fn authorize(url: &url::Url) -> Result<String, String> {
     use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 
     let binary = include_bytes!(concat!(env!("OUT_DIR"), "/socli-auth"));
-    let digest = format!("{:x}", Sha256::digest(binary));
+    // digest 0.11 output does not implement LowerHex. Per-byte {:02x} is that format.
+    let raw = Sha256::digest(binary);
+    let digest: String = raw
+        .as_slice()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
     let contents = crate::config::dir()
         .join("browser-auth")
         .join(format!("socli-auth-{}.app", &digest[..16]))
