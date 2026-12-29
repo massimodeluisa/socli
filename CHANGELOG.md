@@ -4,6 +4,7 @@ Release notes are kept here. Move entries from `[Unreleased]` into a dated versi
 
 ## [Unreleased]
 
+- Updated the Rust lockfile, Vue to 3.5.48, vitepress-plugin-llms to 1.16.0, and the rust-toolchain, install-action and upload-pages-artifact pins.
 - Updated `actions/setup-node` to 7.2.0 for CI, site builds and releases.
 - Updated `sha1` to 0.11 and `pbkdf2` to 0.13 so X browser-cookie key derivation uses one digest version.
 - Updated AES, CBC and cipher together so X session import uses compatible decryption APIs.
