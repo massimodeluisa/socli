@@ -22,7 +22,7 @@ allow = [
     "CDLA-Permissive-2.0",
     "Unlicense",
 ]
-# viuer 0.11.0 depends on ansi_colours 1.2.3, whose only license is LGPL-3.0-or-later.
+# viuer 0.15.0 depends on ansi_colours, whose only license is LGPL-3.0-or-later.
 exceptions = [
     { allow = ["LGPL-3.0-or-later"], crate = "ansi_colours" },
 ]
